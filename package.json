@@ -1,0 +1,17 @@
+{
+    "name": "bookaria-workspace",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.34.6",
+    "engines": {
+        "node": ">=22.13.0"
+    },
+    "scripts": {
+        "prepare": "git config core.hooksPath .githooks || exit 0",
+        "check:sync": "node scripts/check-workspace.mjs --sync",
+        "check:submodules": "node scripts/check-workspace.mjs --submodules",
+        "check": "node scripts/check-workspace.mjs --sync --lint",
+        "check:all": "node scripts/check-workspace.mjs --sync --lint --build --submodules",
+        "sync": "node scripts/check-workspace.mjs --fix-sync"
+    }
+}
