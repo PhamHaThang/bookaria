@@ -90,9 +90,18 @@ function checkSharedSceneParity() {
         const b = readFileSync(path.join(viewerDir, file), 'utf8').replace(/\r\n/g, '\n');
         if (a !== b) drifted.push(file);
     }
+    const studioLoading = readFileSync(
+        path.join(root, 'bookaria-studio/src/shared/ui/loading-completion.ts'),
+        'utf8',
+    ).replace(/\r\n/g, '\n');
+    const viewerLoading = readFileSync(
+        path.join(root, 'bookaria-viewer/src/loading-completion.ts'),
+        'utf8',
+    ).replace(/\r\n/g, '\n');
+    if (studioLoading !== viewerLoading) drifted.push('loading-completion.ts');
     if (drifted.length > 0) {
         throw new Error(
-            `Tệp dùng chung trong src/shared/scene/ bị lệch giữa Studio và Viewer: ${drifted.join(', ')}`,
+            `Tệp dùng chung bị lệch giữa Studio và Viewer: ${drifted.join(', ')}`,
         );
     }
 }
