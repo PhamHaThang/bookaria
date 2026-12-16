@@ -13,3 +13,6 @@
 [submodule "bookaria-zerotts"]
 	path = bookaria-zerotts
 	url = https://github.com/PhamHaThang/bookaria-zerotts
+[submodule "bookaria-demo"]
+	path = bookaria-demo
+	url = https://github.com/PhamHaThang/bookaria-demo
